@@ -1,0 +1,27 @@
+{% extends "Layout.html" %}
+
+{% block title %}
+    Posts
+{% endblock %}
+
+{% block content %}
+    <section class="posts-section">
+        <h1 class="title">All Posts</h1>
+        <div class="post-grid">
+            {% for post in posts %}
+                <article class="post-card">
+                    <h2>
+                        <a href="{% url 'posts:page' slug=post.slug %}">
+                            {{ post.title }}
+                        </a>
+                    </h2>
+                    <p class="post-meta">{{ post.date }} • by {{ post.author }}</p>
+                    <p class="post-preview">
+                        {{ post.body|truncatewords:30 }}
+                        <a href="{% url 'posts:page' slug=post.slug %}">Read more →</a>
+                    </p>
+                </article>
+            {% endfor %}
+        </div>
+    </section>
+{% endblock %}

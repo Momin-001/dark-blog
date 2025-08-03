@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+{%load static%}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+        {%block title%}
+           Django App
+        {% endblock %}
+    </title>
+    <link rel="stylesheet" href="{% static 'css/style.css'%}">
+</head>
+<body>
+    <nav>
+  <div class="nav-title">📝 My Dark Blog</div>
+  <div class="nav-links">
+
+
+        <a href="/">
+            <span role="img" aria-label="Home">🏠</span>
+        </a> |
+        <a href="/about">
+          <span role="img" aria-label="About">🧑</span> 
+        </a> |
+        <a href="{% url 'posts:list' %}">
+             <span role="img" aria-label="Posts">📫</span>
+        </a> |
+        {%if user.is_authenticated %}
+            <a href="{% url 'posts:new-post' %}">
+             <span role="img" aria-label="New Posts" title="New Posts">🆕</span>
+              </a> |
+            <form class="logout" action="{% url 'users:logout' %}" method="post">
+            {% csrf_token %}
+
+            <button class="logout-button" aria-label="User Logout" title="User Logout">🔒</button>
+            </form>
+        {% else %}  
+            <a href="{% url 'users:register' %}">
+             <span role="img" aria-label="Users Register">👤</span>
+            </a> |
+            <a href="{% url 'users:login' %}">
+             <span role="img" aria-label="Users Login">🔑</span>
+            </a> |   
+        {% endif %}
+
+    <!-- your existing links here -->
+  </div>
+</nav>
+    <main>
+        {% block content  %}
+        
+        {% endblock  %}
+    </main>
+</body>
+</html>

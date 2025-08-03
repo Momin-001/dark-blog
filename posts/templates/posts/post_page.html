@@ -1,0 +1,16 @@
+{% extends "Layout.html" %}
+
+{% block title %}
+    {{ post.title }}
+{% endblock %}
+
+{% block content %}
+    <article class="single-post">
+        <img class="banner" src="{{ post.banner.url }}" alt="Post Image">
+        <h1>{{ post.title }}</h1>
+        <p class="post-meta">{{ post.date }} • by {{ post.author }}</p>
+        <div class="post-body">
+            <p>{{ post.body }}</p>
+        </div>
+    </article>
+{% endblock %}

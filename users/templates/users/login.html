@@ -1,0 +1,21 @@
+{% extends "Layout.html" %}
+
+{% block title %}
+    Login
+{% endblock %}
+
+{% block content %}
+    <section class="auth-form">
+        <h1>Welcome Back</h1>
+        <p class="auth-subtitle">Login to continue to your dashboard.</p>
+
+        <form class="form-with-validation" action="/users/login/" method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            {% if request.GET.next %}
+                <input type="hidden" name="next" value="{{ request.GET.next }}">
+            {% endif %}
+            <button class="form-submit">Login</button>
+        </form>
+    </section>
+{% endblock %}

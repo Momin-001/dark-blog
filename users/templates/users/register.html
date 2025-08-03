@@ -1,0 +1,18 @@
+{% extends "Layout.html" %}
+
+{% block title %}
+    Register
+{% endblock %}
+
+{% block content %}
+    <section class="auth-form">
+        <h1>Create an Account</h1>
+        <p class="auth-subtitle">Join the blog and share your voice with the world.</p>
+
+        <form class="form-with-validation" action="/users/register/" method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button class="form-submit">Register</button>
+        </form>
+    </section>
+{% endblock %}

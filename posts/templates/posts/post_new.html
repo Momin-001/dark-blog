@@ -1,0 +1,18 @@
+{% extends "Layout.html" %}
+
+{% block title %}
+    New Post
+{% endblock %}
+
+{% block content %}
+    <section class="create-post-form">
+        <h1>Create a New Blog Post</h1>
+        <p class="form-subtitle">Share your thoughts, ideas, or tutorials with the world.</p>
+
+        <form class="form-with-validation" action="{% url 'posts:new-post' %}" method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button class="form-submit">Add Post</button>
+        </form>
+    </section>
+{% endblock %}

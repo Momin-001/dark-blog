@@ -1,0 +1,13 @@
+{% extends "Layout.html" %}
+
+{% block title %}
+    About
+{% endblock %}
+
+{% block content %}
+    <section class="about-section">
+        <h1>About This Blog</h1>
+        <p>This blog is built using <strong>Django</strong> and serves as a space to share articles, projects, and learning experiences from my development journey.</p>
+        <p>Feel free to explore the <a href="{% url 'posts:list' %}">blog posts</a> and leave feedback!</p>
+    </section>
+{% endblock %}
